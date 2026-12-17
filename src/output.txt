@@ -1,4 +1,4 @@
-set1_Task1
+Set1_Task1
 
 Total orders loaded: 10
 LINEAR SEARCH
@@ -9,3 +9,51 @@ BINARY SEARCH
 Order ID: 1008, Customer ID: 508, Amount: 3800.0, Created At: 2026-12-17T09:17:00
 Time: 11700 ns
 
+Set1_Task2
+Total orders loaded: 10
+--- TRACE FIRST 3 PASSES (FIRST 5 ORDERS) ---
+Initial Amounts: [2500.0, 1500.0, 4500.0, 3200.0, 1800.0]
+Selection Sort Pass 1: [4500.0, 1500.0, 2500.0, 3200.0, 1800.0]
+Selection Sort Pass 2: [4500.0, 3200.0, 2500.0, 1500.0, 1800.0]
+Selection Sort Pass 3: [4500.0, 3200.0, 2500.0, 1500.0, 1800.0]
+
+Merge Step 1 (sublist): [2500.0, 1500.0]
+Merge Step 2 (sublist): [3200.0, 1800.0]
+Merge Step 3 (sublist): [4500.0, 3200.0, 1800.0]
+
+--- SORT BENCHMARK (10 RECORDS) ---
+Selection Sort O(n^2) : 460,900 ns (0.46 ms)
+Merge Sort O(n log n) : 300,100 ns (0.30 ms)
+Built-in Sort         : 21,361,300 ns (21.36 ms)
+
+Set1_Task3
+Total orders loaded: 10
+--- DUPLICATE ORDER DETECTION ---
+Total Orders Scanned : 10
+Duplicates Flagged   : 0
+Execution Time       : 15,275,900 ns (15.28 ms)
+
+Flagged Duplicates:
+
+Time Complexity : O(n) average
+Space Complexity: O(n) for the HashSet
+
+Set1_Task4
+Total orders loaded: 10
+--- STACK: UNDO LAST ORDER EDIT ---
+Custom Stack Undo   : Edit 2 on Order 1001: Applied promo code
+Built-in Stack Undo : Edit 2 on Order 1001: Applied promo code
+
+--- QUEUE: WAREHOUSE DISPATCH LINE ---
+Custom Queue Next Dispatch   : Order ID: 1001, Customer ID: 501, Amount: 2500.0, Created At: 2026-12-17T09:10:00
+Built-in Queue Next Dispatch : Order ID: 1001, Customer ID: 501, Amount: 2500.0, Created At: 2026-12-17T09:10:00
+
+Set1_Task5
+--- REFUND CHANGE: GREEDY VS. DYNAMIC PROGRAMMING ---
+Standard INR Denominations: [500, 200, 100, 50, 20, 10, 5, 2, 1]
+Refund Amount: Rs. 688
+Greedy Notes/Coins (8 notes/coins): [500, 100, 50, 20, 10, 5, 2, 1]
+
+Counterexample Denominations: [4, 3, 1] for Refund = Rs. 6
+Greedy Result (3 coins) : [4, 1, 1] -> SUBOPTIMAL
+DP Result     (2 coins) : [3, 3] -> OPTIMAL
