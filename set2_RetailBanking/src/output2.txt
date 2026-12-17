@@ -1,0 +1,33 @@
+--- SET 2 TASK 1: TRANSACTION SEARCH BENCHMARK ---
+Found: Txn{id=60000, acc='ACC-1000', type='CREDIT', amt=29586.89, time='2026-12-17T10:53:20'}
+Linear Search : 6,346,400 ns (6.3464 ms)
+Binary Search : 26,400 ns (0.0264 ms)
+
+--- SET 2 TASK 2: SORT BENCHMARK (10,000 RECORDS) ---
+QuickSort Partition 1: [36428.18, 34211.17, 33327.45, 13903.92, 15485.97]
+QuickSort Partition 2: [36428.18, 34211.17, 33327.45, 13903.92, 15485.97]
+QuickSort Partition 3: [36428.18, 34211.17, 33327.45, 15485.97, 13903.92]
+
+Insertion Sort O(n^2)   : 243.65 ms
+Quick Sort O(n log n)   : 8.79 ms
+Built-in Sort           : 29.95 ms
+
+--- SET 2 TASK 3: SUSPICIOUS DUPLICATE DETECTION ---
+Flagged Transactions: 1
+  -> Txn{id=99999, acc='ACC-1001', type='CREDIT', amt=36428.18, time='2026-12-17T10:00:01'}
+Complexity: Time = O(n) average | Space = O(n)
+
+
+--- SET 2 TASK 4: CUSTOM VS BUILT-IN STACK & QUEUE ---
+Custom Stack Rollback   : Txn{id=10002, acc='ACC-1002', type='CREDIT', amt=34211.17, time='2026-12-17T10:00:02'}
+Built-in Stack Rollback : Txn{id=10002, acc='ACC-1002', type='CREDIT', amt=34211.17, time='2026-12-17T10:00:02'}
+
+Custom Queue Clearing   : Txn{id=10001, acc='ACC-1001', type='CREDIT', amt=36428.18, time='2026-12-17T10:00:01'}
+Built-in Queue Clearing : Txn{id=10001, acc='ACC-1001', type='CREDIT', amt=36428.18, time='2026-12-17T10:00:01'}
+
+--- SET 2 TASK 5: ATM CASH DISPENSING (GREEDY VS DP) ---
+Standard ATM Notes for Rs. 3800 (Greedy): [2000, 500, 500, 500, 200, 100]
+
+Counterexample Notes: [500, 400, 100] for Withdrawal = Rs. 800
+Greedy (4 notes): [500, 100, 100, 100] -> SUBOPTIMAL
+DP     (2 notes): [400, 400] -> OPTIMAL
