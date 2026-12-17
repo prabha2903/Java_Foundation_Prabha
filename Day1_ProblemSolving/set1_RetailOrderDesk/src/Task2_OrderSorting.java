@@ -68,7 +68,7 @@ public class Task2_OrderSorting {
     public static void main(String[] args) {
         try {
             List<Order> allOrders = OrderLoader.loadOrders("orders.csv");
-            System.out.println("--- TRACE FIRST 3 PASSES (FIRST 5 ORDERS) ---");
+            System.out.println("--- TRACE FIRST 3 PASSES ---");
             List<Order> sample = allOrders.subList(0, Math.min(5, allOrders.size()));
             System.out.println("Initial Amounts: " + extractAmounts(sample));
 
