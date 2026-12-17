@@ -54,7 +54,7 @@ public class Task2_TxnSorting {
 
     public static void main(String[] args) {
         List<Transaction> allTxns = TransactionLoader.loadTransactions("transactions.csv", 10_000);
-        System.out.println("--- TRACE FIRST 3 PASSES (SAMPLE) ---");
+        System.out.println("--- TRACE FIRST 3 PASSES ---");
         List<Transaction> sample = new ArrayList<>(allTxns.subList(0, Math.min(5, allTxns.size())));
         System.out.println("Initial: " + extractAmounts(sample));
         insertionSortDesc(new ArrayList<>(sample), true);

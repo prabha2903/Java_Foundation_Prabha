@@ -17,19 +17,16 @@ public class OrderLoader {
 
             while ((line = br.readLine()) != null) {
 
-                // Skip blank lines
                 if (line.trim().isEmpty()) {
                     continue;
                 }
 
                 String[] data = line.split(",", -1);
 
-                // Skip header
                 if (data[0].trim().equalsIgnoreCase("orderId")) {
                     continue;
                 }
 
-                // Skip incomplete rows
                 if (data.length != 4 ||
                         data[0].trim().isEmpty() ||
                         data[1].trim().isEmpty() ||

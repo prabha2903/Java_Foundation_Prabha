@@ -46,8 +46,6 @@ public class Task5_HospitalBillingChange {
         System.out.println("Standard Refund Rs. " + balanceRefund + " (Greedy): "
                 + minUnitsGreedy(balanceRefund, standardCurrency));
 
-        // Counterexample: Tablet blister pack sizes {10, 7, 1} for a 14-tablet
-        // prescription
         int[] packSizes = { 10, 7, 1 };
         int prescribedTablets = 14;
         List<Integer> greedyRes = minUnitsGreedy(prescribedTablets, packSizes);

@@ -9,7 +9,7 @@ public class TransactionLoader {
         File file = new File(filename);
         if (file.exists()) {
             try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-                String line = br.readLine(); // skip header
+                String line = br.readLine();
                 while ((line = br.readLine()) != null) {
                     String[] p = line.split(",");
                     list.add(new Transaction(

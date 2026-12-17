@@ -30,7 +30,7 @@ public class Task1_TxnSearch {
         List<Transaction> txns = TransactionLoader.loadTransactions("transactions.csv", 50_000);
         txns.sort(Comparator.comparingInt(Transaction::getTxnId));
 
-        int targetId = txns.get(txns.size() - 1).getTxnId(); // Worst-case last element
+        int targetId = txns.get(txns.size() - 1).getTxnId();
 
         long t1 = System.nanoTime();
         Transaction res1 = linearSearch(txns, targetId);

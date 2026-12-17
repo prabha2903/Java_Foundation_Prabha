@@ -10,8 +10,7 @@ public class Task3_DuplicateDetection {
 
         for (Order order : orders) {
             String timestamp = String.valueOf(order.getCreatedAt());
-            // Truncate timestamp to minute precision (e.g., "2026-12-17T10:15:30" ->
-            // "2026-12-17T10:15")
+
             String minuteBucket = timestamp.length() >= 16 ? timestamp.substring(0, 16) : timestamp;
             String signature = order.getCustomerId() + "|" + order.getAmount() + "|" + minuteBucket;
 
