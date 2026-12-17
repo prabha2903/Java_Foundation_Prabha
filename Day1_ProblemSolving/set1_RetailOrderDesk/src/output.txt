@@ -2,12 +2,12 @@ Set1_Task1
 
 Total orders loaded: 10
 LINEAR SEARCH
-Order ID: 1008, Customer ID: 508, Amount: 3800.0, Created At: 2026-12-17T09:17:00
-Time: 129400 ns
+Linear Comparisons: 8
+Result: Order ID: 1008, Customer ID: 508, Amount: 3800.0, Created At: 2026-12-17T09:17:00
 
 BINARY SEARCH
-Order ID: 1008, Customer ID: 508, Amount: 3800.0, Created At: 2026-12-17T09:17:00
-Time: 11700 ns
+Binary Comparisons: 2
+Result: Order ID: 1008, Customer ID: 508, Amount: 3800.0, Created At: 2026-12-17T09:17:00
 
 Set1_Task2
 Total orders loaded: 10

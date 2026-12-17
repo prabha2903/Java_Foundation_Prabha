@@ -1,17 +1,20 @@
+
 package Day1_ProblemSolving.set1_RetailOrderDesk.src;
 
 import java.util.*;
 
 public class Task1_SearchBenchmark {
-    public static Order linearSearch(
-            List<Order> orders, int targetId) {
-
+    public static Order linearSearch(List<Order> orders, int targetId) {
+        int comparisons = 0;
         for (Order order : orders) {
-
+            comparisons++;
             if (order.getOrderId() == targetId) {
+                System.out.println("Linear Comparisons: " + comparisons);
                 return order;
             }
         }
+
+        System.out.println("Linear Comparisons: " + comparisons);
         return null;
     }
 
@@ -20,13 +23,21 @@ public class Task1_SearchBenchmark {
 
         int low = 0;
         int high = orders.size() - 1;
+        int comparisons = 0;
+
         while (low <= high) {
+
             int mid = low + (high - low) / 2;
             int currentId = orders.get(mid).getOrderId();
 
+            comparisons++;
+
             if (currentId == targetId) {
+                System.out.println("Binary Comparisons: " + comparisons);
                 return orders.get(mid);
-            } else if (currentId < targetId) {
+            }
+
+            else if (currentId < targetId) {
                 low = mid + 1;
             }
 
@@ -34,6 +45,7 @@ public class Task1_SearchBenchmark {
                 high = mid - 1;
             }
         }
+        System.out.println("Binary Comparisons: " + comparisons);
         return null;
     }
 
@@ -41,29 +53,18 @@ public class Task1_SearchBenchmark {
 
         try {
             List<Order> orders = OrderLoader.loadOrders("orders.csv");
-            orders.sort(
-                    Comparator.comparingInt(Order::getOrderId));
+
+            orders.sort(Comparator.comparingInt(Order::getOrderId));
 
             int targetId = 1008;
-            long start1 = System.nanoTime();
-
-            Order result1 = linearSearch(orders, targetId);
-            long end1 = System.nanoTime();
-            long start2 = System.nanoTime();
-
-            Order result2 = binarySearch(orders, targetId);
-
-            long end2 = System.nanoTime();
-
             System.out.println("LINEAR SEARCH");
-            System.out.println(result1);
-            System.out.println("Time: " + (end1 - start1) + " ns");
+            Order result1 = linearSearch(orders, targetId);
+            System.out.println("Result: " + result1);
 
             System.out.println();
             System.out.println("BINARY SEARCH");
-            System.out.println(result2);
-            System.out.println("Time: " + (end2 - start2) + " ns");
-
+            Order result2 = binarySearch(orders, targetId);
+            System.out.println("Result: " + result2);
         } catch (Exception e) {
             e.printStackTrace();
         }
