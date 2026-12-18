@@ -72,7 +72,6 @@ public class Task3_ClaimWorkflowGraph {
     }
 
     public static void main(String[] args) {
-        System.out.println("--- DAY 2 SET 2 TASK 3: CLAIM APPROVAL WORKFLOW GRAPH ---");
         WorkflowGraph workflow = new WorkflowGraph();
         workflow.addDependency("FNOL_Intake", "Document_Check");
         workflow.addDependency("Document_Check", "Adjuster_Review");
@@ -87,7 +86,7 @@ public class Task3_ClaimWorkflowGraph {
         System.out.println("\nAfter adding circular edge (Final_Payout -> Document_Check):");
         System.out.println("Broken Workflow Has Cycle (DFS): " + workflow.hasCircularDependencyDFS());
         System.out.println(
-                "Approval Sequence (BFS)        : " + workflow.getApprovalSequenceBFS() + " (Empty = Deadlock)");
+                "Approval Sequence (BFS): " + workflow.getApprovalSequenceBFS() + " (Empty = Deadlock)");
     }
 }
 

@@ -71,9 +71,7 @@ public class Task2_PolicyHashBenchmark {
     }
 
     public static void main(String[] args) {
-        System.out.println("--- DAY 2 SET 2 TASK 2: POLICY HASH TABLE VS HASHMAP ---");
 
-        // 1. Small table (capacity 5) to demonstrate chaining collision
         CustomHashTable smallTable = new CustomHashTable(5);
         smallTable.put("POL-201", "Arun Kumar");
         smallTable.put("POL-202", "Priya Nair");

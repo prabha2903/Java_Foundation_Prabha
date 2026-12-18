@@ -21,8 +21,6 @@ public class Task4_PeakClaimWindow {
                 bestStartDay = i - windowSize + 1;
             }
         }
-
-        System.out.println("--- DAY 2 SET 2 TASK 4: PEAK 7-DAY CLAIM SURGE WINDOW ---");
         System.out.printf("Peak 7-Day Window : Day %d to Day %d%n", bestStartDay + 1, bestStartDay + windowSize);
         System.out.printf("Total Claims      : %,d claims (Avg: %.1f claims/day)%n", maxSum, maxSum / 7.0);
     }

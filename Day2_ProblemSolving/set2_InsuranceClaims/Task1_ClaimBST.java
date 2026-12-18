@@ -77,7 +77,6 @@ public class Task1_ClaimBST {
             bst.insert(amt);
         }
 
-        System.out.println("--- DAY 2 SET 2 TASK 1: CLAIM AMOUNT BST ---");
         System.out.println("Search Rs. 42000.0 : " + bst.search(42000));
         System.out.println("Search Rs. 99000.0 : " + bst.search(99000));
 
