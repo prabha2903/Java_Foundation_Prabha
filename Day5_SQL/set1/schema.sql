@@ -47,3 +47,4 @@ CREATE TABLE inventory (
     CONSTRAINT fk_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses(warehouse_id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) engine=InnoDB;
+
